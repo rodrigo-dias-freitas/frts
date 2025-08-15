@@ -1,0 +1,23 @@
+<div *ngIf="loading">Carregando...</div>
+<table *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>Ticker</th>
+      <th>Ativo</th>
+      <th>Preço</th>
+      <th>Variação Diária</th>
+      <th>ROE</th>
+      <th>Margem Líquida</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let a of dados">
+      <td>{{ a.ticker }}</td>
+      <td>{{ a.ativo }}</td>
+      <td>{{ a.preco | number:'1.2-2' }}</td>
+      <td>{{ a.variacao_diaria | percent:'1.2-2' }}</td>
+      <td>{{ a.retorno_sobre_patrimonio_roe | percent:'1.2-2' }}</td>
+      <td>{{ a.margem_lucro_liquida | percent:'1.2-2' }}</td>
+    </tr>
+  </tbody>
+</table>
